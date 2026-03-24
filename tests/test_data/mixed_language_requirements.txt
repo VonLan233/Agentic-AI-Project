@@ -1,0 +1,29 @@
+智慧教务系统 - 需求规格说明书（中英混合版）
+
+一、用户认证模块
+1. 系统需要支持基于OAuth 2.0协议的Single Sign-On (SSO)登录，集成Google和Microsoft Identity Platform。
+2. 用户密码必须使用bcrypt算法进行hash处理，minimum length为8个字符。
+3. 支持Multi-Factor Authentication (MFA)，包括TOTP和SMS verification两种方式。
+4. 用户session管理采用JWT (JSON Web Token)，token expiration time设置为24小时。
+5. Admin用户可以通过RESTful API批量管理user accounts，支持CRUD操作。
+
+二、课程管理模块
+6. 教师可以创建course，设置syllabus、grading policy和prerequisite courses。
+7. 学生选课时系统需要进行real-time conflict detection，检查time slot是否overlap。
+8. 课程容量(capacity)达到上限时，自动启用waitlist机制，按FIFO原则排队。
+9. 系统需要提供course search功能，支持full-text search和filter by category/instructor/credit。
+10. 所有课程数据通过GraphQL API暴露给前端，支持pagination和sorting。
+
+三、成绩与评估模块
+11. 教师可以配置assessment类型：quiz、assignment、midterm exam、final exam，每种类型设置weight percentage。
+12. 系统自动计算GPA，支持4.0 scale和percentage两种grading scheme。
+13. 成绩modification需要经过department chair的approval workflow。
+14. 系统需要生成academic transcript，支持export为PDF格式。
+
+四、系统集成与非功能性需求
+15. 系统需要与现有的ERP system通过REST API进行数据同步，使用message queue (RabbitMQ)保证eventual consistency。
+16. Database采用PostgreSQL，配置master-slave replication实现high availability。
+17. 前端使用React + TypeScript技术栈，backend采用Python FastAPI framework。
+18. 系统需要支持horizontal scaling，通过Docker container部署在Kubernetes cluster上。
+19. API response time P95需要控制在200ms以内，throughput不低于1000 RPS。
+20. 所有sensitive data传输必须使用TLS 1.3加密，at rest数据使用AES-256加密。

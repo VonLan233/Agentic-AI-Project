@@ -1,0 +1,33 @@
+flowchart TD
+    Input["User Input\n(Audio / Document / Text)"]
+
+    Input --> Router{"Autonomous\nRouting"}
+
+    Router -->|Audio| STT["Speech-to-Text\n(Whisper)"]
+    Router -->|Document| Parse["Document Parsing\n(PDF / DOCX)"]
+    Router -->|Text| Pass["Text\nPass-through"]
+
+    STT --> Lang
+    Parse --> Lang
+    Pass --> Lang
+
+    Lang["Language Detection\n& Terminology Preservation"]
+    Lang --> Split["Requirement Splitting"]
+    Split --> Structure["Structuring\n& Classification"]
+
+    Structure --> QA1["Ambiguity\nDetection"] & QA2["Conflict\nDetection"] & QA3["Completeness\nCheck"]
+
+    QA1 --> Merge["Quality Merge\n& Scoring"]
+    QA2 --> Merge
+    QA3 --> Merge
+
+    Merge --> Report["Report\nGeneration"]
+    Report --> Translate["Output\nTranslation"]
+
+    style Router fill:#f59e0b,color:#000
+    style QA1 fill:#3b82f6,color:#fff
+    style QA2 fill:#3b82f6,color:#fff
+    style QA3 fill:#3b82f6,color:#fff
+    style Merge fill:#10b981,color:#fff
+    style Input fill:#6366f1,color:#fff
+    style Translate fill:#6366f1,color:#fff

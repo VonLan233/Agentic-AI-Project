@@ -1,0 +1,35 @@
+Online Learning Platform - Business Requirements Document
+
+1. User Management
+REQ-001: The system shall support student, instructor, and administrator roles with registration and login capabilities.
+REQ-002: Passwords must be hashed using bcrypt and be at least 8 characters long.
+REQ-003: The system should support OAuth 2.0 single sign-on via Google and Microsoft accounts.
+REQ-004: Administrators can bulk import users via CSV upload.
+REQ-005: The user profile page should look nice and be user-friendly.
+
+2. Course Management
+REQ-006: Instructors can create, edit, publish, and archive courses.
+REQ-007: Students can browse the course catalog, filter by category, and enroll in courses with a maximum of 6 active enrollments.
+REQ-008: The system shall detect scheduling conflicts when a student enrolls in courses with overlapping time slots.
+REQ-009: Each course must include: title, description, credits, schedule, room, instructor, capacity, and prerequisites.
+REQ-010: The system needs to handle enrollment requests fast enough.
+
+3. Assessment Module
+REQ-011: Instructors can create quizzes, assignments, and exams with configurable deadlines and grading rubrics.
+REQ-012: The system shall automatically grade multiple-choice and true/false questions.
+REQ-013: Students can view their grades, GPA (4.0 scale), and academic standing in a dashboard.
+REQ-014: Grade data should be backed up regularly.
+
+4. Notifications
+REQ-015: The system supports in-app notifications, email alerts, and push notifications for mobile users.
+
+5. Non-Functional Requirements
+REQ-016: The system shall respond to 95% of API requests within 2 seconds under normal load.
+REQ-017: The platform must support at least 10,000 concurrent users.
+REQ-018: All API endpoints must be secured with JWT-based authentication and role-based access control.
+REQ-019: The system must comply with FERPA regulations for student data privacy.
+REQ-020: The database must support read replicas for high availability.
+
+Notes:
+- REQ-005 and REQ-010 are intentionally vague to test quality issue detection (ambiguous descriptions).
+- REQ-014 is intentionally incomplete (no backup frequency or retention policy specified).
