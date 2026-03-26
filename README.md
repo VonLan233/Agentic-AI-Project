@@ -105,9 +105,10 @@ The pipeline is organized as a **supervisor graph** with 4 agent subgraphs:
 - Node.js 18+
 - An API key for OpenAI or Anthropic (or a running Ollama instance for offline mode)
 
-### 1. Backend
+### macOS / Linux
 
 ```bash
+# Backend
 cd requirements-agent
 python3 -m venv .venv
 source .venv/bin/activate
@@ -118,18 +119,56 @@ cp .env.example .env
 
 uvicorn src.api.main:app --reload --port 8000
 # API docs: http://localhost:8000/docs
-```
 
-### 2. Frontend
-
-```bash
+# Frontend (new terminal)
 cd web
 npm install
 npm run dev
 # Open http://localhost:5173
 ```
 
-### 3. Docker (alternative)
+### Windows
+
+```cmd
+:: Backend
+cd requirements-agent
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e ".[dev]"
+
+copy .env.example .env
+:: Edit .env — set your API key and LLM_PROVIDER
+
+uvicorn src.api.main:app --reload --port 8000
+:: API docs: http://localhost:8000/docs
+
+:: Frontend (new terminal)
+cd web
+npm install
+npm run dev
+:: Open http://localhost:5173
+```
+
+#### Windows + Ollama (remote GPU server)
+
+If running Ollama on a remote Windows GPU server (e.g., via Tailscale):
+
+```cmd
+:: On the remote GPU server — set Ollama to listen on all interfaces
+setx OLLAMA_HOST 0.0.0.0
+:: Restart Ollama (or double-click the Ollama desktop app)
+ollama serve
+
+:: On your local machine — configure .env to point to the remote server
+:: .env
+:: LLM_PROVIDER=ollama
+:: OLLAMA_BASE_URL=http://<remote-ip>:11434
+:: OLLAMA_MODEL=qwen3.5:9b
+```
+
+> **Note:** If using SSH to start Ollama on the remote server, keep the SSH session open — closing it will terminate the `ollama serve` process. Alternatively, start Ollama via the desktop app (system tray icon) which persists across SSH sessions.
+
+### Docker (alternative)
 
 ```bash
 docker-compose up -d
